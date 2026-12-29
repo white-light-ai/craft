@@ -28,6 +28,13 @@ In Claude Code:
 /plugin install craft@white-light-ai
 ```
 
+In Codex:
+
+```sh
+codex plugin marketplace add white-light-ai/craft
+codex plugin add craft@white-light-ai
+```
+
 ## Set up a project
 
 Ask your agent to "set up craft in this project", or do it yourself:
