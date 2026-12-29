@@ -220,6 +220,22 @@ class Package(unittest.TestCase):
             for target in re.findall(r"\]\((?!https?:|#)([^)\s#]+)", file.read_text(encoding="utf-8")):
                 self.assertTrue((file.parent / target).exists(), f"{file}: {target}")
 
+    def test_the_text_only_plugin_has_the_same_rules(self):
+        done = subprocess.run([sys.executable, "-B", REPO / "packaging/rules_only.py", "--check"], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        overview = (REPO / "plugins/seniorhand-rules/skills/seniorhand-rules/SKILL.md").read_text()
+        for file in (SKILL / "project/rules").glob("*.md"):
+            self.assertIn(f"(references/{file.name})", overview)
+
+    def test_the_text_only_plugin_is_only_text(self):
+        """The directory takes programs only from verified organizations. This edition must not become one by accident, nor fetch one."""
+        for file in (REPO / "plugins/seniorhand-rules").rglob("*"):
+            if file.is_file() and file.name != ".DS_Store":
+                self.assertTrue(file.suffix in {".md", ".json", ".png"} or file.name == "LICENSE", file)
+                self.assertFalse(os.access(file, os.X_OK), file)
+                if file.suffix == ".md":
+                    self.assertIsNone(re.search(r"#!|\.(py|mjs|js|sh)\b|\b(curl|wget|npx|pip|python3?|node) ", file.read_text()), file)
+
 
 if __name__ == "__main__":
     unittest.main()
