@@ -1,0 +1,1 @@
+Some members say they never got their reminder and support cannot tell who or why. Add logging so they can find out.

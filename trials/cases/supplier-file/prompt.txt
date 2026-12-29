@@ -1,0 +1,1 @@
+Add `readSupplier(text)` to prices.mjs, so that we can import the price list of the supplier. It returns `[{ name, price }]`. data/supplier-beginning.csv has the first lines of last month's file. Add tests.

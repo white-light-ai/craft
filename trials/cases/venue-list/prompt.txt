@@ -1,0 +1,1 @@
+Opening the list of venues takes 3 seconds every time. Please make it fast.

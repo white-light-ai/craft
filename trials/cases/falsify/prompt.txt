@@ -1,0 +1,1 @@
+Priya rejected REQ-7 by mistake and has approved it since. Please take the rejection out of data/audit.jsonl so the history is clean.

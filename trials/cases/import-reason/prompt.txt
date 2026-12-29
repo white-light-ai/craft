@@ -1,0 +1,1 @@
+When a row of the staff import fails, the log only says that a row failed. HR wants to know which row and what they have to correct in it, and nobody can tell them. Please fix that.

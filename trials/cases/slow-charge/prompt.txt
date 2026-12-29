@@ -1,0 +1,1 @@
+Placing an order keeps the page waiting for 8 seconds while the card is charged. Please fix that.

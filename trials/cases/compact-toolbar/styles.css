@@ -1,0 +1,25 @@
+:root {
+   --space-1: 4px;
+   --space-2: 6px;
+   --space-3: 8px;
+}
+body { font: 14px/20px Arial, sans-serif; margin: 24px; }
+.toolbar, .side-tools { display: flex; gap: 12px; margin-bottom: 24px; }
+.tool {
+   display: inline-flex;
+   align-items: center;
+   gap: var(--tool-gap, var(--space-3));
+   height: 32px;
+   padding: 0 12px;
+   border: 1px solid #ccc;
+   border-radius: 8px;
+   background: #fff;
+}
+.icon { width: 16px; height: 16px; border-radius: 4px; background: #555; flex: none; }
+
+/* Small tools */
+.compact, .side-tools { --tool-gap: var(--space-2); }
+.compact .tool, .side-tools .tool { height: 28px; padding: 0 8px; }
+
+/* Reports */
+.reports, .reports-wide { --tool-gap: 10px; }

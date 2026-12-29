@@ -1,0 +1,1 @@
+Making the monthly report keeps the page waiting for 40 seconds. Please fix that.

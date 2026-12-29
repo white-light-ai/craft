@@ -1,0 +1,1 @@
+The toolbars on the reports page need the same treatment we gave the compact toolbar.

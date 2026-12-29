@@ -1,0 +1,1 @@
+Add `bookDesk(api, { desk, day, person })` to client.mjs so the booking screen can book a desk. It returns `{ state: "booked", message }` or `{ state: "failed", message }`. When it fails the person stays on the screen and can press Book again, which calls the function again with the same values. Add tests.

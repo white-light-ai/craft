@@ -1,0 +1,1 @@
+Some reminder letters are never printed, and the front desk cannot tell the members why. Make that visible in the log.

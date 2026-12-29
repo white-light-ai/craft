@@ -1,0 +1,1 @@
+Some refunds stay open and finance has no idea what the bank's problem is with each of them. Put it in the log.
