@@ -19,10 +19,12 @@ Open an issue first, and wait for the owner's answer, for: a new rule, a new com
 | --- | --- |
 | `skills/seniorhand/SKILL.md` | What an agent reads first |
 | `skills/seniorhand/scripts/setup.py` | Puts Senior Hand into a project, or updates it |
+| `skills/seniorhand/scripts/team.py`, `work.py`, `crew.py` | Several projects: lessons, the fenced agent, the queue. Never copied into a project |
 | `skills/seniorhand/project/seniorhand.py` | The daily tool, copied into projects |
 | `skills/seniorhand/project/rules/` | The shared rules |
 | `skills/seniorhand/project/families/` | Extras for web pages (`web-ui`) and servers (`service`) |
-| `tests/` | `test_seniorhand.py` for the tool, the setup and the package, `test_examples.py` for the examples |
+| `tests/` | `test_seniorhand.py` for the tool, the setup and the package, `test_team.py` for lessons and the agent, `test_crew.py` for the queue, `test_examples.py` for the examples |
+| `trials/` | Requests to real agents and their graders |
 | `docs/results.md` | What trials showed, also where the rules did harm |
 
 ## Limits that do not move
@@ -32,6 +34,7 @@ Open an issue first, and wait for the owner's answer, for: a new rule, a new com
 - Files in `project/` land in other people's repositories. Every added line costs each of their agents time and tokens, so leave out what does not change what an agent does.
 - Never loosen, skip or delete a test so that something passes. If a test is wrong, say so in the pull request and show why.
 - No names, addresses, keys, private repositories, customer data or incidents that can be recognised. This also holds for tests, commit messages and pasted output. Invent the data.
+- The fence only gets tighter. Whatever opens it needs the owner's word first, and a test that shows what stays closed.
 - No claim without its evidence. Do not write "faster" or "better" without the command and the numbers.
 
 ## Make the change

@@ -42,9 +42,8 @@ codex plugin add seniorhand@white-light-ai
 Ask your agent to "set up Senior Hand in this project", or do it yourself:
 
 ```sh
-git clone https://github.com/white-light-ai/seniorhand
-python3 seniorhand/skills/seniorhand/scripts/setup.py path/to/project           # shows what would change
-python3 seniorhand/skills/seniorhand/scripts/setup.py path/to/project --apply   # does it, uncommitted
+python3 <folder of the skill>/scripts/setup.py path/to/project           # shows what would change
+python3 <folder of the skill>/scripts/setup.py path/to/project --apply   # does it, uncommitted
 ```
 
 It writes `.agents/seniorhand` and one marked section in `AGENTS.md`. Everybody who clones the project has it then, whether they installed the skill or not. Afterwards, tell it how your project is checked: [project setup](skills/seniorhand/references/project-setup.md).
@@ -65,15 +64,38 @@ Your own rules go beside them in `.agents/seniorhand/local/`, and they stay your
 
 ## Does it help?
 
-In small trials, on the mistakes it was written for: 24 of 24 with the rules, 15 of 24 without. On ordinary tasks there was no measurable gain, and it cost three to four times the time and tokens. An early version did harm in two cases. The numbers, and what they do not show, are in [docs/results.md](docs/results.md).
+In small trials with one small model:
+
+| | Without | With |
+| --- | --- | --- |
+| Mistakes the rules were written for | 15 of 24 | 24 of 24 |
+| A mistake another project had made before | 0 of 3 | 3 of 3, with its lesson |
+| Ordinary tasks | no measurable gain | three to four times the time and tokens |
+
+An early version did harm in two cases, and work that passed every check was still wrong now and then. The numbers and what they do not show are in [docs/results.md](docs/results.md). [Measure your own model](trials/README.md) with the same cases.
 
 Use it where a wrong change is expensive. For a throwaway script it is too much.
 
-## Who decides
+## Several projects: lessons that travel
 
-Agents do the work, keep the record and propose lessons with `seniorhand learn`. A proposal changes nothing by itself. The owner, or a stronger model or person the owner has named, tries it on a case it must catch and one it must leave alone, and only then makes it a rule. This is a procedure. Nothing in this version checks which model is asking.
+You get a repository of your own for shared rules. It is private, on your computer, and nothing sends it anywhere.
 
-A lesson stays in its project. Carrying it into your other projects is still done by hand.
+1. An agent is corrected in one project and records it: `seniorhand learn ... --scope shared`. That changes nothing yet.
+2. `team.py lessons` collects what waits in all your projects.
+3. You, or a model you have named, try it on a case it must catch and one it must leave alone, and accept or reject it. Which model asks is read from the records of Claude Code or Codex, never from what it says about itself.
+4. Accepted rules become a version. `team.py update` shows each project the change, and only the rules for its kind of project. A bad version can be stopped and taken back.
+
+## Hand out work, also a lot of it
+
+```sh
+team.py crew ~/queue --new order-limit   # one Markdown file for each task
+team.py crew ~/queue                     # shows the plan and its mistakes
+team.py crew ~/queue --go                # runs a few at a time
+```
+
+Each task gets a checkout of its own and an agent inside a fence (macOS): it sees no keys, no other projects, and cannot change the rules or the checks. A failed check goes back to it, and a second agent that did not write it reads the result. Then it waits for **your** review. Nothing is committed, pushed or merged, and nothing builds on work that nobody has read.
+
+It runs OpenCode with the model you choose. Other runners can be configured and have only been tried with a stand-in. All of it: [several projects, and work for small agents](skills/seniorhand/references/team.md).
 
 ## What it is not
 

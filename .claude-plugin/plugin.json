@@ -1,7 +1,7 @@
 {
    "name": "seniorhand",
    "displayName": "Senior Hand",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "description": "Senior engineering judgment for small and local coding agents: the rules and earlier decisions that matter for each request, a record of every choice, and a check that compares the diff with what was asked.",
    "author": { "name": "White Light AI", "url": "https://github.com/white-light-ai" },
    "homepage": "https://github.com/white-light-ai/seniorhand",

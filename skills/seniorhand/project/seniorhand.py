@@ -121,12 +121,14 @@ class Project:
             sys.exit(f"{self.root} has not adopted seniorhand. Set it up with setup.py of the seniorhand skill, the owner decides that")
         self.config = json.loads(file.read_text())
         self.lock = json.loads((self.home / "lock.json").read_text())
+        house = self.home / "house.json"
+        self.house = json.loads(house.read_text()) if house.exists() else {"version": None, "files": {}}
         self.tasks = self.root / self.config.get("tasks", f"{HOME}/tasks")
         self.proposals = self.home / "proposals"
 
     def rules(self):
-        """Pinned shared rules first, then rules of this project, which win when they name the same thing."""
-        for folder in (self.home / "rules", self.home / "local"):
+        """Pinned shared rules first, then those of the owner's other projects, then rules of this project, which win when they name the same thing."""
+        for folder in (self.home / "rules", self.home / "house", self.home / "local"):
             for file in sorted(folder.glob("*.md")):
                 head, body = read_note(file)
                 # A file without an id was damaged. The check reports it, it must not stop the check
@@ -603,10 +605,10 @@ def check(options):
             failed.append((f"The start {base[:8]} is not in this repository", "check the branch, then start again"))
             base = "HEAD"
     changed = [name for name in project.changed(base) if not project.records(name)]
-    lock = project.lock["files"]
+    lock = {**project.lock["files"], **project.house["files"]}
     drift = [name for name, value in lock.items() if not (project.home / name).exists() or digest((project.home / name).read_text(encoding="utf-8")) != value]
     # An update brings files exactly as they were released. That needs a maintainer, see below, and no reason for each file
-    released = [] if drift else [f"{HOME}/{name}" for name in (*lock, "lock.json", *([] if git("ls-tree", base, f"{HOME}/.gitignore", cwd=project.root) else [".gitignore"]))]
+    released = [] if drift else [f"{HOME}/{name}" for name in (*lock, "lock.json", "house.json", *([] if git("ls-tree", base, f"{HOME}/.gitignore", cwd=project.root) else [".gitignore"]))]
     own = [name for name in changed if name not in released]
 
     for title in ("Done when", "Files"):
@@ -650,7 +652,7 @@ def check(options):
         passed.append(f"Shared files are unchanged, version {project.lock['version']}")
     if unseen_by_git(project.root):
         failed.append((unseen_by_git(project.root), "git status then shows the folder"))
-    guarded = [name for name in changed if matches(name, project.config.get("protected", [])) or name.startswith((f"{HOME}/local/", f"{HOME}/exceptions/", f"{HOME}/project.json", f"{HOME}/lock.json"))]
+    guarded = [name for name in changed if matches(name, project.config.get("protected", [])) or name.startswith((f"{HOME}/local/", f"{HOME}/exceptions/", f"{HOME}/project.json", f"{HOME}/lock.json", f"{HOME}/house"))]
     if guarded:
         review.append((f"Needs the owner or a maintainer: {', '.join(guarded[:8])}", "say in the decision who asked for it"))
 
@@ -722,7 +724,7 @@ def check(options):
             ended = dict(zip(checks, crew.map(lambda name: limited(project, "check", name, about[name]), checks)))
     for name, line in checks.items():
         if not options.run:
-            unseen.append(f"{name}: {project.config['checks'][name]}")
+            unseen.append(f"{name}: {project.config['checks'][name]}  (check --run runs it)")
             continue
         done = ended[name]
         if done is None:

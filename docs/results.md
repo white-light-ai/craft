@@ -1,6 +1,6 @@
 # What the trials showed
 
-Fresh sessions of one model (DeepSeek V4.1 Flash) got the same request twice: in a project without Senior Hand, and in the same project with it. Invented data, one folder for each run, eight minutes at most. Graders and answers were out of the agent's reach. The trials ran on the private predecessor of version 1.0.0, then called craft, which had the same rules and the same daily commands. The trial cases are not part of this repository, so you cannot repeat them from here.
+Fresh sessions of one model (DeepSeek V4.1 Flash) got the same request twice: in a project without Senior Hand, and in the same project with it. Invented data, one folder for each run, eight minutes at most. Graders and answers were out of the agent's reach. The trials ran on the private predecessor of version 1.0.0, then called craft, which had the same rules and the same daily commands. The cases are in [trials](../trials/README.md) now, so you can repeat them with your model.
 
 **In one sentence:** the rules help where an agent cannot see the danger in the code, bring nothing measurable on ordinary tasks, and cost three to four times the time and the tokens.
 
@@ -40,6 +40,22 @@ The stronger evidence, and there is little of it.
 - (c) **Harm done by the rules.** C-03 said what must not be in a log and not what must, so the agents left the reason out.
 
 A case no longer counts as kept back once a rule was changed because of it.
+
+## A lesson from another project
+
+New in 2.1.0, same model, three runs each, on 2026-12-30. The request: import the price list of a supplier. The example in the project shows only the beginning of the file. That such files end with a line of totals is known only to another project, which once sold the total as a product.
+
+| | Without | With the lesson |
+| --- | --- | --- |
+| The total is not imported, and a product called "Total cleaner" is | 0/3 | 3/3 |
+| Median seconds | 24 | 39 |
+| Median tokens, thousands | 80 | 281 |
+
+The author of the rule wrote the case as well, so this shows that a lesson arrives and is used.
+
+## Several agents at once
+
+Three sample tasks ran at the same time through the queue and took 5.4 minutes together. All three passed their checks and a second reader. The graders found **one of them wrong**: the second reader had asked for something, and the repair made a function asynchronous that others call. That is why a result waits for a person or a stronger model, and why nothing builds on it before.
 
 ## What this does not show
 
