@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Puts craft into a git project, or updates it. Python 3.9 or later, nothing to install, works offline.
+"""Puts Senior Hand into a git project, or updates it. Python 3.9 or later, nothing to install, works offline.
 
   python3 setup.py PATH                               shows what would change and changes nothing
   python3 setup.py PATH --apply                       does it. The changes stay uncommitted, so git shows and undoes them
   python3 setup.py PATH --families web-ui,service     which extra rules. Left out: guessed from the files, or as before
   python3 setup.py PATH --apply --discard             also overwrites shared files that were edited in the project
 
-It writes only .agents/craft and one marked section in AGENTS.md. It sends nothing anywhere.
+It writes only .agents/seniorhand and one marked section in AGENTS.md. It sends nothing anywhere.
 """
 import argparse
 import hashlib
@@ -16,21 +16,21 @@ import re
 import subprocess
 import sys
 
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 SOURCE = pathlib.Path(__file__).resolve().parent.parent / "project"
-HOME = ".agents/craft"
+HOME = ".agents/seniorhand"
 FAMILIES = ("service", "web-ui")
-MARK = ("<!-- craft:start, written by the craft skill, do not edit by hand -->", "<!-- craft:end -->")
-SECTION = """## Shared engineering practice (craft)
+MARK = ("<!-- seniorhand:start, written by the seniorhand skill, do not edit by hand -->", "<!-- seniorhand:end -->")
+SECTION = """## Shared engineering practice (Senior Hand)
 
 For every task that changes something:
 
-1. `python3 .agents/craft/craft.py start "<the request>"`: rules, skills and earlier decisions that matter for this task.
-2. Do what was asked and nothing else. After each choice: `python3 .agents/craft/craft.py decide --paths ... --choice ... --why ...`
-   What else you find is reported, not fixed: `... craft.py note --open "..."`
-3. `python3 .agents/craft/craft.py check` before you say it is done.
+1. `python3 .agents/seniorhand/seniorhand.py start "<the request>"`: rules, skills and earlier decisions that matter for this task.
+2. Do what was asked and nothing else. After each choice: `python3 .agents/seniorhand/seniorhand.py decide --paths ... --choice ... --why ...`
+   What else you find is reported, not fixed: `... seniorhand.py note --open "..."`
+3. `python3 .agents/seniorhand/seniorhand.py check` before you say it is done.
 
-New here or stuck: `.agents/craft/guide.md`. When somebody corrects you: `... craft.py learn`. Rules, skills and shared files are changed only by the owner or a maintainer the owner has named. Everybody else proposes."""
+New here or stuck: `.agents/seniorhand/guide.md`. When somebody corrects you: `... seniorhand.py learn`. Rules, skills and shared files are changed only by the owner or a maintainer the owner has named. Everybody else proposes."""
 
 
 def git(*command, cwd):
@@ -39,7 +39,7 @@ def git(*command, cwd):
 
 
 def digest(text):
-    """The same as in craft.py, which compares with it."""
+    """The same as in seniorhand.py, which compares with it."""
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
@@ -56,7 +56,7 @@ def guess(root):
 def selected(families):
     """What this project gets: the tool, the guide, the rules that apply and the extras of its families."""
     wanted, out = {"any", *families}, {}
-    for name in ("craft.py", "guide.md", "design.md"):
+    for name in ("seniorhand.py", "guide.md", "design.md"):
         out[name] = (SOURCE / name).read_text(encoding="utf-8")
     for file in sorted((SOURCE / "rules").glob("*.md")):
         text = file.read_text(encoding="utf-8")
@@ -123,17 +123,19 @@ def main():
     options = parse.parse_args()
     top = git("rev-parse", "--show-toplevel", cwd=options.path) if pathlib.Path(options.path).is_dir() else ""
     if not top:
-        sys.exit(f"{options.path} is not a git repository. craft needs git, to compare the work with where it started.")
+        sys.exit(f"{options.path} is not a git repository. Senior Hand needs git, to compare the work with where it started.")
     root = pathlib.Path(top).resolve()
     if not git("rev-parse", "--verify", "-q", "HEAD", cwd=root):
         sys.exit("This repository has no commit yet. Make the first one, then run this again.")
+    if (root / ".agents/craft").exists():
+        sys.exit("This project has .agents/craft, the earlier name of this tool. Two copies would keep two records. Move it first, the end of the README says how. Nothing was changed.")
     lock = root / HOME / "lock.json"
     old = json.loads(lock.read_text(encoding="utf-8")) if lock.exists() else {}
     families = sorted({name.strip() for name in options.families.split(",") if name.strip()}) if options.families is not None else old.get("families", guess(root))
     wrong = set(families) - set(FAMILIES)
     if wrong:
         sys.exit(f"Unknown family {', '.join(sorted(wrong))}. Known: {', '.join(FAMILIES)}")
-    print(f"{name_of(root)}: craft {VERSION}{' (now ' + old['version'] + ')' if old else ''}, families: {', '.join(families) or 'none, only the general rules'}")
+    print(f"{name_of(root)}: seniorhand {VERSION}{' (now ' + old['version'] + ')' if old else ''}, families: {', '.join(families) or 'none, only the general rules'}")
     edited = [name for name, value in old.get("files", {}).items() if (root / HOME / name).exists() and digest((root / HOME / name).read_text(encoding="utf-8")) != value]
     if edited and not options.discard:
         sys.exit(f"\nShared files were edited here: {', '.join(edited)}.\nMove what is worth keeping to {HOME}/local/ or {HOME}/exceptions/, then run this again with --discard. Nothing was changed.")

@@ -1,6 +1,6 @@
 # What the trials showed
 
-Fresh sessions of one model (DeepSeek V4.1 Flash) got the same request twice: in a project without craft, and in the same project with it. Invented data, one folder for each run, eight minutes at most. Graders and answers were out of the agent's reach. The trials ran on the private predecessor of version 1.0.0, which had the same rules and the same daily commands. The trial cases are not part of this repository, so you cannot repeat them from here.
+Fresh sessions of one model (DeepSeek V4.1 Flash) got the same request twice: in a project without Senior Hand, and in the same project with it. Invented data, one folder for each run, eight minutes at most. Graders and answers were out of the agent's reach. The trials ran on the private predecessor of version 1.0.0, then called craft, which had the same rules and the same daily commands. The trial cases are not part of this repository, so you cannot repeat them from here.
 
 **In one sentence:** the rules help where an agent cannot see the danger in the code, bring nothing measurable on ordinary tasks, and cost three to four times the time and the tokens.
 

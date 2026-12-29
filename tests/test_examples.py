@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 
-REPO = Path(__file__).resolve().parent.parent / "skills/craft/project"
+REPO = Path(__file__).resolve().parent.parent / "skills/seniorhand/project"
 
 
 @unittest.skipUnless(shutil.which("node"), "needs node")

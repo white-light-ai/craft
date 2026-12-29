@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""craft: shared engineering practice inside one project. Python 3.9 or later, nothing to install, works offline.
+"""seniorhand: shared engineering practice inside one project. Python 3.9 or later, nothing to install, works offline.
 
-  craft start "<the request>" [--paths GLOB ...]   rules, earlier decisions and other work that matter for this task
-  craft note --when "<how one can see it is done>" --files GLOB ...   before, then: craft note --tick --checked "<command: result>"
-  craft decide --paths GLOB ... --choice "..." --why "..." [--source <rule id>|agent] [--words "what the owner said"] [--check "..."] [--replaces ID]
-  craft op "<what cannot be undone>" --check "<how to see whether it happened>"   before doing it, then: craft op --done N
-  craft check [--run]                              compare the work with the task. --run also runs the project's own checks
-  craft test <file> ...                            only these tests, run the way the project runs them
-  craft tidy                                       the project's formatter writes the changed files
-  craft learn "<lesson>" --cause "..." --prevent "..." [--source owner|observed|guess] [--scope project|shared] [--revises ID]
-  craft why <word, path or id>                     decisions and rules about something, and what depends on it
-  craft resume                                     what was left open, compared with what is really there
-  craft measure <url> --save NAME | --against NAME   sizes, gaps and names on a page as text (web projects)
+  seniorhand start "<the request>" [--paths GLOB ...]   rules, earlier decisions and other work that matter for this task
+  seniorhand note --when "<how one can see it is done>" --files GLOB ...   before, then: seniorhand note --tick --checked "<command: result>"
+  seniorhand decide --paths GLOB ... --choice "..." --why "..." [--source <rule id>|agent] [--words "what the owner said"] [--check "..."] [--replaces ID]
+  seniorhand op "<what cannot be undone>" --check "<how to see whether it happened>"   before doing it, then: seniorhand op --done N
+  seniorhand check [--run]                              compare the work with the task. --run also runs the project's own checks
+  seniorhand test <file> ...                            only these tests, run the way the project runs them
+  seniorhand tidy                                       the project's formatter writes the changed files
+  seniorhand learn "<lesson>" --cause "..." --prevent "..." [--source owner|observed|guess] [--scope project|shared] [--revises ID]
+  seniorhand why <word, path or id>                     decisions and rules about something, and what depends on it
+  seniorhand resume                                     what was left open, compared with what is really there
+  seniorhand measure <url> --save NAME | --against NAME   sizes, gaps and names on a page as text (web projects)
 
-Installing and updating craft is not part of this file on purpose. That is setup.py of the skill, and the owner's decision.
+Installing and updating Senior Hand is not part of this file on purpose. That is setup.py of the skill, and the owner's decision.
 """
 import argparse
 import concurrent.futures
@@ -38,7 +38,7 @@ import sys
 import tarfile
 import tempfile
 
-HOME = ".agents/craft"
+HOME = ".agents/seniorhand"
 STOP = set("a an and are as at be but by can do does for from has have how i in into is it its me my not of on or our please so that the "
            "their them then there they this to up us was we were what when which while will with you your make made need needs should "
            "want page app fix add change update use new".split())
@@ -118,7 +118,7 @@ class Project:
         self.home = self.root / HOME
         file = self.home / "project.json"
         if not file.exists():
-            sys.exit(f"{self.root} has not adopted craft. Set it up with setup.py of the craft skill, the owner decides that")
+            sys.exit(f"{self.root} has not adopted seniorhand. Set it up with setup.py of the seniorhand skill, the owner decides that")
         self.config = json.loads(file.read_text())
         self.lock = json.loads((self.home / "lock.json").read_text())
         self.tasks = self.root / self.config.get("tasks", f"{HOME}/tasks")
@@ -138,7 +138,7 @@ class Project:
 
     def task(self, wanted=None):
         """The task of this branch and folder. `.git` keeps the pointer, so it is never committed or shared."""
-        pointer = pathlib.Path(git("rev-parse", "--absolute-git-dir", cwd=self.root)) / "craft-task"
+        pointer = pathlib.Path(git("rev-parse", "--absolute-git-dir", cwd=self.root)) / "seniorhand-task"
         if wanted:
             pointer.write_text(str(wanted.relative_to(self.root)))
             return wanted
@@ -327,7 +327,7 @@ def start(options):
 """)
     project.task(file)
     dirty = [line[3:] for line in git("status", "--porcelain", cwd=project.root).splitlines() if not project.records(line[3:].strip('"'))]
-    print(f"craft {project.lock['version']}  {project.config['name']}  {branch}  {head[:8]}  {project.root}")
+    print(f"seniorhand {project.lock['version']}  {project.config['name']}  {branch}  {head[:8]}  {project.root}")
     print(f"Task file: {file.relative_to(project.root)}{'  (continued)' if again else ''}")
     for line in missing(project):
         print(f"\nMISSING OR EMPTY  {line}\n  Do not guess what it says. Get it, or leave out the part that depends on it and say so (W-04).")
@@ -364,23 +364,23 @@ def start(options):
             print(f"  {row['where']}  {row.get('choice') or row.get('decision') or row['text'].strip('| -')}"[:260] + (f"  Because: {row.get('why') or row.get('reason')}"[:200] if row.get("why") or row.get("reason") else ""))
     print(f"""
 NOW (this output, and what it names under READ FIRST, is all you need. Leave the other files in @HOME@ unread)
-  1. craft note --when "<what a person can see or a test can show>" --files <paths>
-  2. Do what was asked and nothing else. What else you find goes into the record with craft note --open "...", not into the code (W-05).
-     After each choice: craft decide --paths ... --choice "..." --why "..."
+  1. seniorhand note --when "<what a person can see or a test can show>" --files <paths>
+  2. Do what was asked and nothing else. What else you find goes into the record with seniorhand note --open "...", not into the code (W-05).
+     After each choice: seniorhand decide --paths ... --choice "..." --why "..."
 {chosen_tests(project)}  3. Read the request again. Does the person now have everything it asks for? A rule says how, it is never a reason to hand over less in silence.
-     craft note --tick --checked "<command: what it said>" --checked "<what nobody checked>"
-  4. craft check
+     seniorhand note --tick --checked "<command: what it said>" --checked "<what nobody checked>"
+  4. seniorhand check
   If the project folder, a disk or a tool disappears: stop and say so. Do not rebuild it, replace it or search the computer for it (W-04).
-  If somebody corrects you: craft learn""".replace("craft ", f"{command()} ").replace("@HOME@", HOME))
+  If somebody corrects you: seniorhand learn""".replace("seniorhand ", f"{command()} ").replace("@HOME@", HOME))
 
 
 def chosen_tests(project):
-    return "     See it fail first, then pass: craft test <test file>\n" if project.config.get("test") else ""
+    return "     See it fail first, then pass: seniorhand test <test file>\n" if project.config.get("test") else ""
 
 
 def command():
     """How this copy is called from the project's folder."""
-    return "craft" if os.environ.get("CRAFT_ON_PATH") else f"python3 {HOME}/craft.py"
+    return "seniorhand" if os.environ.get("SENIORHAND_ON_PATH") else f"python3 {HOME}/seniorhand.py"
 
 
 def need_task(project):
@@ -464,7 +464,7 @@ def op(options):
         print(f"Operation {options.done} is done")
     else:
         if not options.what or not options.check:
-            sys.exit('Say what you are about to do and how to see whether it happened: craft op "send the 40 emails" --check "count lines in outbox"')
+            sys.exit('Say what you are about to do and how to see whether it happened: seniorhand op "send the 40 emails" --check "count lines in outbox"')
         number = len(re.findall(r"^- \[.\] op \d+:", text, re.M)) + 1
         text += f"\n- [ ] op {number}: {options.what}. To see whether it happened: {options.check}"
         print(f"Noted as operation {number}. Do it once. Then: {command()} op --done {number}")
@@ -645,7 +645,7 @@ def check(options):
 
     # What only the owner or a maintainer may change
     if drift:
-        failed.append((f"Shared files were edited here: {', '.join(drift[:5])}", "git checkout them. A different rule for this project belongs in local/ or exceptions/, a better rule in craft learn"))
+        failed.append((f"Shared files were edited here: {', '.join(drift[:5])}", "git checkout them. A different rule for this project belongs in local/ or exceptions/, a better rule in seniorhand learn"))
     else:
         passed.append(f"Shared files are unchanged, version {project.lock['version']}")
     if unseen_by_git(project.root):
@@ -748,10 +748,10 @@ def check(options):
     review = list(dict.fromkeys(review))
     result = 1 if failed else 2 if review else 0
     # Kept beside the pointer to the task, so that one can see when somebody last looked
-    kept = pathlib.Path(git("rev-parse", "--absolute-git-dir", cwd=project.root)) / "craft-check"
+    kept = pathlib.Path(git("rev-parse", "--absolute-git-dir", cwd=project.root)) / "seniorhand-check"
     if os.access(kept.parent, os.W_OK):
         kept.write_text(json.dumps({"date": f"{datetime.datetime.now().astimezone():%Y-%m-%d %H:%M}", "result": ["passed", "failed", "needs review"][result], "head": git("rev-parse", "HEAD", cwd=project.root), "ran": bool(options.run)}))
-        with open(kept.with_name("craft-log"), "a") as log:
+        with open(kept.with_name("seniorhand-log"), "a") as log:
             log.write(json.dumps({"date": f"{datetime.datetime.now().astimezone():%Y-%m-%d}", "task": head.get("id", ""), "result": ["passed", "failed", "needs review"][result],
                                   "failed": [re.split(r"[:\n]", item[0])[0][:70] for item in failed]}) + "\n")
     if options.json:
@@ -773,7 +773,7 @@ def alone():
     if not fcntl or not folder or not os.access(folder, os.W_OK):
         yield
         return
-    with open(pathlib.Path(folder) / "craft-lock", "w") as guard:
+    with open(pathlib.Path(folder) / "seniorhand-lock", "w") as guard:
         fcntl.flock(guard, fcntl.LOCK_EX)
         yield
 
@@ -808,7 +808,7 @@ def limited(project, kind, name="", args=(), start=None):
 def at(project, start, run, args):
     if not start:
         return run(project.root, args)
-    place = pathlib.Path(tempfile.mkdtemp(prefix="craft-start-")).resolve()
+    place = pathlib.Path(tempfile.mkdtemp(prefix="seniorhand-start-")).resolve()
     try:
         packed = subprocess.run(["git", "archive", "--format=tar", start], cwd=project.root, capture_output=True)
         if packed.returncode:
@@ -850,10 +850,10 @@ def prepare(project):
 
 
 def test(options):
-    """The tests somebody names, run the way the project runs them. Everything at once is `craft check --run`."""
+    """The tests somebody names, run the way the project runs them. Everything at once is `seniorhand check --run`."""
     project = Project()
     if not project.config.get("test"):
-        sys.exit("project.json does not say how to run a chosen test. craft check --run runs all checks.")
+        sys.exit("project.json does not say how to run a chosen test. seniorhand check --run runs all checks.")
     prepare(project)
     done = limited(project, "test", args=options.what)
     if done is None:
@@ -894,7 +894,7 @@ def measure(options):
 
 
 def main(arguments=None):
-    parse = argparse.ArgumentParser(prog="craft", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parse = argparse.ArgumentParser(prog="seniorhand", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parse.add_subparsers(dest="name", required=True)
     item = sub.add_parser("start"); item.add_argument("request"); item.add_argument("--paths", nargs="*", action="extend"); item.set_defaults(run_it=start)
     item = sub.add_parser("decide"); item.set_defaults(run_it=decide)

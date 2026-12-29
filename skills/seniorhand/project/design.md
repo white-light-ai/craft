@@ -1,12 +1,12 @@
 # Deciding how something is built
 
-For a choice that is costly to reverse: data, interfaces, dependencies, background work, splitting things. A small choice needs one `craft decide` row, not this page.
+For a choice that is costly to reverse: data, interfaces, dependencies, background work, splitting things. A small choice needs one `seniorhand decide` row, not this page.
 
 ## Write this down first, ten lines are enough
 
 1. The problem, the outcome that counts, what must never happen, what you leave alone.
 2. What is measured, what is assumed. Which unknown would change the choice?
-3. How it works today and how a similar thing was solved here (`craft why <word>`). Leaving it as it is, is an option.
+3. How it works today and how a similar thing was solved here (`seniorhand why <word>`). Leaving it as it is, is an option.
 4. Two or three options against the same few points. Name the one point that decides. No invented scores or numbers.
 5. Can a cheap test settle the unknown? Do that first.
 6. The choice, what you rejected and why, how it fails, how to get back, what would make you decide again.

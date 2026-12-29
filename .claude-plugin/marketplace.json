@@ -4,9 +4,9 @@
    "metadata": { "description": "Skills by White Light AI" },
    "plugins": [
       {
-         "name": "craft",
+         "name": "seniorhand",
          "source": "./",
-         "description": "A working memory and a finish line for coding agents: relevant rules and earlier decisions at the start, a record of every choice, and a check that compares the diff with what was asked.",
+         "description": "Senior engineering judgment for small and local coding agents: the rules and earlier decisions that matter for each request, a record of every choice, and a check that compares the diff with what was asked.",
          "category": "development",
          "license": "MIT"
       }

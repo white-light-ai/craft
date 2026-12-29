@@ -1,8 +1,8 @@
 # Finishing the setup
 
-`setup.py PATH --apply` has added `.agents/craft`. What is left is `project.json`: without it the rules arrive, but `craft check --run` checks nothing.
+`setup.py PATH --apply` has added `.agents/seniorhand`. What is left is `project.json`: without it the rules arrive, but `seniorhand check --run` checks nothing.
 
-Work only in `.agents/craft/project.json` and `AGENTS.md`. Do not repair the project. Report what you find.
+Work only in `.agents/seniorhand/project.json` and `AGENTS.md`. Do not repair the project. Report what you find.
 
 ## 1. Find out how the project is checked today
 
@@ -37,13 +37,13 @@ Never write a line that hides a failure (`|| true`, `; exit 0`), leaves out fail
 
 ## 3. Prove each line
 
-1. On the untouched project it passes. If it fails, that is a finding: keep the line, narrow a style check to `{changed}`, and report the failure. `craft check` runs a failing check on the starting commit as well, and does not blame a task for what was there before.
+1. On the untouched project it passes. If it fails, that is a finding: keep the line, narrow a style check to `{changed}`, and report the failure. `seniorhand check` runs a failing check on the starting commit as well, and does not blame a task for what was there before.
 2. It can fail. Break one file on purpose, run it, see it fail, put the file back. A check that cannot fail is worth nothing.
 
-`craft check --run` must give the same answers.
+`seniorhand check --run` must give the same answers.
 
 ## 4. AGENTS.md
 
-If the project has instructions, change nothing except the section between the craft marks. If it has none, offer at most fifteen lines above that section: what the project is, its parts, how it is started and tested, what must never happen. Only what you saw in the files, no guesses.
+If the project has instructions, change nothing except the section between the seniorhand marks. If it has none, offer at most fifteen lines above that section: what the project is, its parts, how it is started and tested, what must never happen. Only what you saw in the files, no guesses.
 
 If the agents of this project read another file, such as `CLAUDE.md`, that file needs a line that sends them to `AGENTS.md`.

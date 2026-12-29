@@ -1,7 +1,7 @@
-# craft: rules for agents
+# Senior Hand: rules for agents
 
-You are in the source of craft, not in a project that uses it. Before you change anything here, read [CONTRIBUTING.md](CONTRIBUTING.md) and follow it in order.
+You are in the source of Senior Hand, not in a project that uses it. Before you change anything here, read [CONTRIBUTING.md](CONTRIBUTING.md) and follow it in order.
 
-- What users get is only `skills/craft/`. The rest is tests, packaging and documentation.
+- What users get is only `skills/seniorhand/`. The rest is tests, packaging and documentation.
 - One command decides: `python3 -B tests/all.py`.
 - Never merge, release, change a version or push to `main` unless the owner of this repository told you so in your session.

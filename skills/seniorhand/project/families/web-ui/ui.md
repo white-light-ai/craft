@@ -5,8 +5,8 @@ The project's own design document and references come before this file (U-02). F
 ## 1. Study the real thing
 
 - Run it. Go to the screen the way a person does, and one step further: what do they do next?
-- `craft why <word>` for earlier corrections. Read the reference the project names for this kind of screen.
-- Save the present state: `craft measure <address> --save before`. Add `--in "<selector>"` for one part.
+- `seniorhand why <word>` for earlier corrections. Read the reference the project names for this kind of screen.
+- Save the present state: `seniorhand measure <address> --save before`. Add `--in "<selector>"` for one part.
 - Write in the task file: what should the eye find first, what must stay as it is, also small things that look accidental.
 
 ## 2. Decide
@@ -22,7 +22,7 @@ The project's own design document and references come before this file (U-02). F
 
 ## 4. Compare
 
-- `craft measure <address> --against before`. Each line that changed is either what was asked or a mistake.
+- `seniorhand measure <address> --against before`. Each line that changed is either what was asked or a mistake.
 - Neighbours with the same style must not have changed. Never save a new "before" to make a difference disappear.
 
 ## 5. Use it
@@ -33,7 +33,7 @@ The project's own design document and references come before this file (U-02). F
 
 - "Measured", "saw a picture", "nobody looked" are three different things (U-03). Say which. If your tools can open a picture,
   take one with `--shot NAME.png`, open it, and still report the numbers. Delete it afterwards.
-- Corrected? `craft learn`, with before, after, the reason, and how far it goes.
+- Corrected? `seniorhand learn`, with before, after, the reason, and how far it goes.
 
 ## Two examples, both right
 
