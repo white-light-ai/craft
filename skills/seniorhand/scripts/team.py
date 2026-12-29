@@ -23,6 +23,7 @@ import json
 import os
 import pathlib
 import re
+import signal
 import subprocess
 import sys
 
@@ -392,6 +393,11 @@ def hidden():
     return [item for item in (place, HERE.parents[2] / "trials") if item and item.exists()]
 
 
+def tidy_when_stopped():
+    """Whoever is stopped by the queue still removes its temporary folder. The copy of the sign-in is in it."""
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+
+
 def runner_of(options):
     runner = config()["runner"]
     runner["model"] = options.model or runner["model"] or sys.exit("Which model? Say --model, or put it into seniorhand.json under runner")
@@ -399,10 +405,12 @@ def runner_of(options):
 
 
 def hand_out(options):
+    tidy_when_stopped()
     worker.work(options, project_of(options.path), runner_of(options), STATE, hidden())
 
 
 def look(options):
+    tidy_when_stopped()
     root = project_of(options.path)
     task = seniorhand.Project(root).task()
     head = read_note(task)[0] if task else {}

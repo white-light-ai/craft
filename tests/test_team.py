@@ -5,6 +5,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import time
 import unittest
 
 from test_seniorhand import SKILL, World
@@ -259,6 +260,21 @@ class Agent(Team):
         # It cannot go on with a session, so it hears the request again
         self.assertIn("Somebody has worked on this already", (self.notes / "plain-2").read_text())
         self.assertIn("Raise the limit to ten", (self.notes / "plain-2").read_text())
+
+    def test_no_copy_of_the_sign_in_stays_behind_also_when_it_is_stopped(self):
+        (self.tmp / ".local/share/opencode").mkdir(parents=True); (self.tmp / ".local/share/opencode/auth.json").write_text("SIGN-IN")
+        self.env["TMPDIR"] = str(self.tmp / "temp"); (self.tmp / "temp").mkdir()
+        left = lambda: [file for file in (self.tmp / "temp").rglob("*") if file.name == "auth.json"]
+        self.act(1, 'cat "$XDG_DATA_HOME/opencode/auth.json"', "echo here > \"$HOME/.cache/opencode/there\"", "sleep 30")
+        run = subprocess.Popen([sys.executable, str(SKILL / "scripts/team.py"), "work", str(self.root), "Wait", *self.fence], env={**self.env, **self.senior}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(200):
+            if (self.notes / "there").exists():
+                break
+            time.sleep(0.1)
+        self.assertIn("SIGN-IN", (self.notes / "out-1").read_text())
+        self.assertEqual(len(left()), 1)
+        run.terminate(); run.wait(20)
+        self.assertEqual(left(), [])
 
     def test_a_queue(self):
         queue = self.tmp / "queue"; queue.mkdir()
