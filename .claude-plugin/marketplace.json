@@ -9,13 +9,6 @@
          "description": "Senior engineering judgment for small and local coding agents: the rules and earlier decisions that matter for each request, a record of every choice, and a check that compares the diff with what was asked.",
          "category": "development",
          "license": "MIT"
-      },
-      {
-         "name": "seniorhand-rules",
-         "source": "./plugins/seniorhand-rules",
-         "description": "Only the rules of Senior Hand and its way of working, as text. No tool, no automatic checks. Install this one or seniorhand, not both.",
-         "category": "development",
-         "license": "MIT"
       }
    ]
 }

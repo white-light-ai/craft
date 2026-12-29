@@ -23,7 +23,6 @@ Open an issue first, and wait for the owner's answer, for: a new rule, a new com
 | `skills/seniorhand/project/seniorhand.py` | The daily tool, copied into projects |
 | `skills/seniorhand/project/rules/` | The shared rules |
 | `skills/seniorhand/project/families/` | Extras for web pages (`web-ui`) and servers (`service`) |
-| `plugins/seniorhand-rules/` | The text-only plugin. Its `references/` are written by `packaging/rules_only.py` from the shared rules: change the rule, then run that script. No program may go in there |
 | `tests/` | `test_seniorhand.py` for the tool, the setup and the package, `test_team.py` for lessons and the agent, `test_crew.py` for the queue, `test_examples.py` for the examples |
 | `trials/` | Requests to real agents and their graders |
 | `docs/results.md` | What trials showed, also where the rules did harm |

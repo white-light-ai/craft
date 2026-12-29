@@ -19,8 +19,8 @@ It works with any agent that reads `AGENTS.md` or skills, and by hand. It needs 
 ## Install the skill
 
 ```sh
-npx skills add white-light-ai/seniorhand --skill seniorhand   # most agents
-gh skill install white-light-ai/seniorhand seniorhand         # GitHub CLI
+npx skills add white-light-ai/seniorhand                      # most agents
+gh skill install white-light-ai/seniorhand seniorhand              # GitHub CLI
 ```
 
 In Claude Code:
@@ -36,8 +36,6 @@ In Codex:
 codex plugin marketplace add white-light-ai/seniorhand
 codex plugin add seniorhand@white-light-ai
 ```
-
-**Only the rules, as text?** The plugin [`seniorhand-rules`](plugins/seniorhand-rules/README.md) has the thirteen rules and the way of working, and no program. It checks nothing by itself. Install one of the two, not both.
 
 ## Set up a project
 
