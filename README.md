@@ -73,6 +73,6 @@ A passed check means the record is complete. It does not mean the work is right.
 
 ## Contributing
 
-Issues and pull requests are welcome. For a new rule, bring a case it must catch and one it must leave alone. Tests: `python3 -B tests/all.py`.
+Changes here are made by coding agents. Give yours [CONTRIBUTING.md](CONTRIBUTING.md) and say what you need.
 
 MIT licensed. Parts of the method took ideas from the [skills of Matt Pocock](https://github.com/mattpocock/skills) (MIT).
