@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First-time setup</title>
+<style>
+:root{--ink:#1d1d1f;--quiet:#5c5c63;--line:#e3e3e8;--paper:#fff;--soft:#f5f5f7;--act:#1f5fbf;--late:#a63a16}
+@media(prefers-color-scheme:dark){:root{--ink:#f2f2f4;--quiet:#a9a9b2;--line:#36363c;--paper:#1b1b1e;--soft:#26262a;--act:#8ab4ff;--late:#ff9d78}}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;display:grid;gap:48px}main>*{min-width:0}h1{font-size:22px;margin:0}h2{font-size:18px;margin:0 0 4px}.note{color:var(--quiet);margin:0 0 16px;max-width:70ch}
+button,input{font:inherit;color:inherit}
+.step{max-width:440px;border:1px solid var(--line);border-radius:12px;padding:24px}.step small{color:var(--quiet);font-size:12px}.step label{display:block;margin:16px 0 6px;font-weight:500}
+input{width:100%;height:40px;border:1px solid var(--quiet);border-radius:8px;background:var(--paper);padding:0 12px}.help{color:var(--quiet);margin:6px 0 20px}
+.main{background:var(--act);color:var(--paper);border:0;border-radius:8px;height:40px;padding:0 20px;font-weight:600}.later{background:none;border:0;color:var(--quiet);height:40px;padding:0 12px}
+.many{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);max-width:720px}.many input{height:26px;font-size:11px}.many button{height:30px;border:1px solid var(--line);background:var(--soft);border-radius:4px}
+</style><main><h1>Calm: a page somebody sees once</h1><p class="note">A teaching example with invented content. It shows a method, not a preference and not a template.</p>
+<section data-example="good"><h2>Good: one question, one next step</h2><p class="note">Somebody sees this once and is unsure. One field, why it is asked, what happens next, and a way to leave without losing anything.</p>
+<form class="step" data-at="good-step" onsubmit="return false"><small>Step 1 of 3</small><label for="team">What is your team called?</label><input id="team" autocomplete="off"><p class="help">Your colleagues see this name. You can change it later.</p><button class="main">Continue</button><button type="button" class="later">Finish later</button></form></section>
+<section data-example="poor"><h2>Poor: everything at once</h2><p class="note">Nine fields without a reason, labels that vanish while typing, three buttons that look the same. Nothing says what is needed now.</p>
+<form class="many" data-at="poor-step" onsubmit="return false"><input placeholder="Name"><input placeholder="Short name"><input placeholder="Code"><input placeholder="Zone"><input placeholder="Region"><input placeholder="Currency"><input placeholder="Start"><input placeholder="End"><input placeholder="Prefix"><button>Apply</button><button>Save</button><button>OK</button></form></section></main></html>
