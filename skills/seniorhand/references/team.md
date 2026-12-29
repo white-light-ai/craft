@@ -11,7 +11,7 @@ team add PATH        # each project that has .agents/seniorhand
 
 `~/our-rules` is a git repository of the owner, private and local. Nothing sends it anywhere: back it up like other work. Without `--senior`, only the owner decides, at a terminal. `team whoami` says which model runs this session. It reads that from the records of Claude Code or Codex. What a model says about itself never counts.
 
-Another runner than OpenCode goes into `~/our-rules/seniorhand.json`: `"runner": {"command": ["my-agent", "--model", "{model}", "{text}"], "resume": [], "login": [], "keys": ["MY_API_KEY"]}`. `keys` are the only secrets from the environment that an agent gets. Only OpenCode has been tried with a real model.
+Another runner than OpenCode goes into `~/our-rules/seniorhand.json`: `"runner": {"command": ["my-agent", "--model", "{model}", "{text}"], "resume": [], "login": [], "keys": ["YOUR_API_KEY"]}`. `keys` are the only secrets from the environment that an agent gets. Only OpenCode has been tried with a real model.
 
 ## A lesson on its way to the other projects
 

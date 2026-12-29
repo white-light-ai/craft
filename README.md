@@ -14,7 +14,7 @@ Each task gets a start, a record and an end:
 
 `seniorhand check` reports files outside the task, changes nobody explained, skipped or weakened tests, failures that are hidden, log lines that may leak data, history files that were rewritten, and dead links in your instructions. A check that already failed before the task is not blamed on it.
 
-It works with any agent that reads `AGENTS.md` or skills, and by hand. It needs git and Python 3.9 or later, installs nothing, works offline and sends nothing anywhere.
+It works with any agent that reads `AGENTS.md` or skills, and by hand. It needs git and Python 3.9 or later, installs nothing and works offline. The daily tool sends nothing anywhere. Only when you hand out work does something leave: see below.
 
 ## Install the skill
 
@@ -93,7 +93,9 @@ team.py crew ~/queue                     # shows the plan and its mistakes
 team.py crew ~/queue --go                # runs a few at a time
 ```
 
-Each task gets a checkout of its own and an agent inside a fence (macOS): it sees no keys, no other projects, and cannot change the rules or the checks. A failed check goes back to it, and a second agent that did not write it reads the result. Then it waits for **your** review. Nothing is committed, pushed or merged, and nothing builds on work that nobody has read.
+Each task gets a checkout of its own and an agent inside a fence (macOS): it sees no other projects and none of your keys except its own sign-in, and cannot change the rules or the checks. A failed check goes back to it, and a second agent that did not write it reads the result. Then it waits for **your** review. Nothing is committed, pushed or merged, and nothing builds on work that nobody has read.
+
+**What this runs and sends.** Handing out work starts the agent program you configured, with the model you chose. That program sends the request and the files it reads to the provider of that model, as it does when you start it yourself. For that it gets a temporary copy of your OpenCode sign-in, or the environment variables you list under `keys`, and nothing else from your keys. The copy is deleted when the agent ends. Senior Hand itself has no server and sends nothing to its authors.
 
 It runs OpenCode with the model you choose. Other runners can be configured and have only been tried with a stand-in. All of it: [several projects, and work for small agents](skills/seniorhand/references/team.md).
 
