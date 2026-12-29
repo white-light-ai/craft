@@ -1,0 +1,14 @@
+{
+   "name": "white-light-ai",
+   "owner": { "name": "White Light AI", "url": "https://github.com/white-light-ai" },
+   "metadata": { "description": "Skills by White Light AI" },
+   "plugins": [
+      {
+         "name": "craft",
+         "source": "./",
+         "description": "A working memory and a finish line for coding agents: relevant rules and earlier decisions at the start, a record of every choice, and a check that compares the diff with what was asked.",
+         "category": "development",
+         "license": "MIT"
+      }
+   ]
+}
