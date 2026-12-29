@@ -16,7 +16,7 @@ import re
 import subprocess
 import sys
 
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 SOURCE = pathlib.Path(__file__).resolve().parent.parent / "project"
 HOME = ".agents/seniorhand"
 FAMILIES = ("service", "web-ui")

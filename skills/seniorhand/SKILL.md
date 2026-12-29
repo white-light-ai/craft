@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs git and Python 3.9 or later. Works offline. Node and Playwright only for measuring pages. Handing out work needs OpenCode or another command line agent, and macOS for the fence.
 metadata:
   author: white-light-ai
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Senior Hand
